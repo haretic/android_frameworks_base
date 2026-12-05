@@ -3258,9 +3258,8 @@ public class GlobalActionsDialogLite implements DialogInterface.OnDismissListene
                         dialog.getContext(), dialog.findViewById(android.R.id.list),
                         mUserTracker.getUserHandle(), mActivityStarter, this::dismiss);
                 if (pinnedApps != null) {
-                    // Not with the restart options, they replace the actions for a moment
-                    mGlobalActionsLayout.setFooter(pinnedApps,
-                            () -> !mAdapter.isShowingRestartOptions());
+                    // Always: the restart options open in a dialog of their own
+                    mGlobalActionsLayout.setFooter(pinnedApps, () -> true);
                 }
             }
             final WindowRootViewBlurInteractor blurInteractor = dialog.getBlurInteractor();
